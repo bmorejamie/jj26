@@ -155,7 +155,8 @@
     C.soft = v("--ink-soft", "#555");
     C.faint = v("--ink-faint", "#888");
     C.rule = v("--rule", "#ccc");
-    C.signal = v("--signal", "#2C6B70");
+    C.signal = v("--signal", "#E4FF3C");
+    C.signalLine = v("--signal-line", "#16171A");
     C.text = v("--text", "sans-serif");
     C.mono = v("--mono", "monospace");
     dirty = true;
@@ -254,6 +255,7 @@
         var r = 3.2 * n.s;
         cx.fillStyle = C.signal;
         cx.beginPath(); cx.arc(n.px, n.py, r, 0, 6.2832); cx.fill();
+        cx.strokeStyle = C.signalLine; cx.lineWidth = 1; cx.stroke();   // keeps the lime dot visible on the day ground
         n.r = r + 4;
         label(n, n.label.toUpperCase(), "400 " + Math.round(10 * Math.max(0.85, n.s)) + "px " + C.mono, C.soft, r + 7, a, true);
       }
