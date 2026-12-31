@@ -2,8 +2,14 @@
    lists everything. Reads the registry in tags.js; nothing here is hand-kept. */
 (function () {
   "use strict";
-  var TAGS = window.JJ_TAGS, ITEMS = window.JJ_ITEMS;
+  var TAGS = window.JJ_TAGS, ITEMS = window.JJ_ITEMS, ALIASES = window.JJ_TAG_ALIASES || {};
   var t = new URLSearchParams(location.search).get("t");
+  if (t && ALIASES[t]) {
+    t = ALIASES[t];
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, "", "tags.html?t=" + encodeURIComponent(t));
+    }
+  }
   if (t && !TAGS[t]) t = null;
 
   var list = t ? ITEMS.filter(function (i) { return i.tags.indexOf(t) > -1; }) : ITEMS;
