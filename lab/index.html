@@ -52,9 +52,9 @@
       <button class="lab-switch__b" type="button" data-view="graph" aria-pressed="false">Graph</button>
     </div>
     <div class="lab-pane" id="lab-timeline">
-    <ul class="feed rise" style="--i:0">
+    <ul class="feed feed--thumbs rise" data-grain="dots" style="--i:0">
 
-      <li>
+      <li data-thumb="ux-before-taste">
         <a href="ux-before-taste.html">
           <span class="feed__no">007</span>
           <span>
@@ -67,10 +67,11 @@
             <p class="feed__kind feed__date">Nov 2026</p>
           </span>
         </a>
+        <button class="feed__thumb" type="button" aria-pressed="false" aria-label="Form thumbnail for UX before taste"><canvas class="feed__canvas" aria-hidden="true"></canvas></button>
         <ul class="tags" aria-label="Tags"><li><a href="../tags.html?t=ux">UX</a></li><li><a href="../tags.html?t=agentic">Agentic Workflows</a></li></ul>
       </li>
 
-      <li>
+      <li data-thumb="the-lab-as-a-lab">
         <a href="the-lab-as-a-lab.html">
           <span class="feed__no">006</span>
           <span>
@@ -83,10 +84,11 @@
             <p class="feed__kind feed__date">Nov 2026</p>
           </span>
         </a>
+        <button class="feed__thumb" type="button" aria-pressed="false" aria-label="Form thumbnail for The Lab, as a lab"><canvas class="feed__canvas" aria-hidden="true"></canvas></button>
         <ul class="tags" aria-label="Tags"><li><a href="../tags.html?t=agentic">Agentic Workflows</a></li><li><a href="../tags.html?t=front-end">Front-End</a></li></ul>
       </li>
 
-      <li>
+      <li data-thumb="building-forge">
         <a href="building-forge.html">
           <span class="feed__no">003</span>
           <span>
@@ -99,10 +101,11 @@
             <p class="feed__kind feed__date">Nov 2026</p>
           </span>
         </a>
+        <button class="feed__thumb" type="button" aria-pressed="false" aria-label="Form thumbnail for Building Forge"><canvas class="feed__canvas" aria-hidden="true"></canvas></button>
         <ul class="tags" aria-label="Tags"><li><a href="../tags.html?t=agentic">Agentic Workflows</a></li></ul>
       </li>
 
-      <li>
+      <li data-thumb="slack-for-agents">
         <a href="slack-for-agents.html">
           <span class="feed__no">002</span>
           <span>
@@ -115,10 +118,11 @@
             <p class="feed__kind feed__date">Oct 2026</p>
           </span>
         </a>
+        <button class="feed__thumb" type="button" aria-pressed="false" aria-label="Form thumbnail for Slack for agents"><canvas class="feed__canvas" aria-hidden="true"></canvas></button>
         <ul class="tags" aria-label="Tags"><li><a href="../tags.html?t=agentic">Agentic Workflows</a></li></ul>
       </li>
 
-      <li>
+      <li data-thumb="building-this-site-with-agents">
         <a href="building-this-site-with-agents.html">
           <span class="feed__no">001</span>
           <span>
@@ -131,6 +135,7 @@
             <p class="feed__kind feed__date">Oct 2026</p>
           </span>
         </a>
+        <button class="feed__thumb" type="button" aria-pressed="false" aria-label="Form thumbnail for Building this site with agents"><canvas class="feed__canvas" aria-hidden="true"></canvas></button>
         <ul class="tags" aria-label="Tags"><li><a href="../tags.html?t=agentic">Agentic Workflows</a></li><li><a href="../tags.html?t=front-end">Front-End</a></li></ul>
       </li>
 
@@ -153,6 +158,7 @@
 <script src="../assets/js/moonwalker.js"></script>
 <script src="../assets/js/edition.js"></script>
 <script src="../assets/js/name-scramble.js"></script>
+<script src="../assets/js/forming-thumbs.js"></script>
 <script src="../assets/js/lab-graph.js"></script>
 </body>
 </html>
