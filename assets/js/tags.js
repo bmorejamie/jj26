@@ -13,8 +13,13 @@ window.JJ_TAGS = {
   "compositing":    "Compositing",
   "mobile":         "Mobile",
   "design-systems": "Design Systems",
-  "agentic":        "Agentic Workflows",
+  "agents":         "Agents",
   "front-end":      "Front-End"
+};
+
+/* Old tag slugs redirected cleanly by tag-page.js so bookmarked links never break. */
+window.JJ_TAG_ALIASES = {
+  "agentic": "agents"
 };
 
 window.JJ_ITEMS = [
@@ -35,7 +40,7 @@ window.JJ_ITEMS = [
   { kind: "Work", title: "Manufacturers Alliance", url: "work/manufacturers-alliance.html",
     meta: "Website", tags: ["ux", "ui", "visual-design"] },
   { kind: "Lab", title: "Slack for agents", url: "lab/slack-for-agents.html",
-    meta: "Artifact", tags: ["agentic"] },
+    meta: "Artifact", tags: ["agents"] },
   { kind: "Lab", title: "Building this site with agents", url: "lab/building-this-site-with-agents.html",
-    meta: "Artifact", tags: ["agentic", "front-end"] }
+    meta: "Artifact", tags: ["agents", "front-end"] }
 ];
