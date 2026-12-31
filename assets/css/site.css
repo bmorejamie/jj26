@@ -993,6 +993,96 @@ main { position: relative; overflow-x: clip; }
 }
 @media (max-width: 34rem) { .feed li > .tags { margin-left: 0; } }
 
+/* Forming field thumbnails on the Lab list (assets/js/forming-thumbs.js).
+   Scoped to .feed--thumbs so the home page and tags lists stay untouched. */
+.no-js .feed__thumb { display: none; }
+
+.feed--thumbs > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(14rem, 27vw, 21rem);
+  grid-template-rows: auto auto;
+  column-gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: start;
+}
+.feed--thumbs > li > a {
+  grid-column: 1;
+  grid-row: 1;
+}
+.feed--thumbs > li > .tags {
+  grid-column: 1;
+  grid-row: 2;
+}
+.feed--thumbs > li > .feed__thumb {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  margin-block: clamp(1.1rem, 2.2vw, 1.75rem);
+}
+
+.feed__thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1200 / 630;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background: #0E0E10;
+  overflow: hidden;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  transition: border-color var(--t-quick) var(--ease);
+}
+.feed--thumbs > li:hover .feed__thumb,
+.feed--thumbs > li:focus-within .feed__thumb,
+.feed--thumbs > li.is-forming .feed__thumb {
+  border-color: var(--ink-faint);
+}
+.feed__thumb:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+.feed__canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Subtle touch cue on coarse pointers where hover does not exist. */
+@media (hover: none) and (pointer: coarse) {
+  .feed__thumb::after {
+    content: "tap";
+    position: absolute;
+    right: 0.55rem;
+    bottom: 0.4rem;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(237, 236, 232, 0.5);
+    pointer-events: none;
+    transition: opacity var(--t-quick) var(--ease);
+  }
+  .feed__thumb[aria-pressed="true"]::after { opacity: 0; }
+}
+
+@media (max-width: 48rem) {
+  .feed--thumbs > li {
+    display: block;
+  }
+  .feed--thumbs > li > .feed__thumb {
+    width: calc(100% - 3.25rem - clamp(1rem, 3vw, 2rem));
+    margin: 0.25rem 0 0.9rem calc(3.25rem + clamp(1rem, 3vw, 2rem));
+  }
+}
+@media (max-width: 34rem) {
+  .feed--thumbs > li > .feed__thumb {
+    width: 100%;
+    margin: 0.25rem 0 0.9rem 0;
+  }
+}
+
 /* tags.html */
 .shelf--tight { padding-top: clamp(2rem, 1.5rem + 2vw, 3rem); }
 .tags-all__label { margin: clamp(2.5rem, 2rem + 2vw, 4rem) 0 1rem; }
