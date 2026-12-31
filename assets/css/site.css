@@ -17,7 +17,13 @@
   --ink-faint:  #8A8D91;
   --rule:       rgba(22, 23, 26, 0.14);
   --rule-soft:  rgba(22, 23, 26, 0.07);
-  --signal:     #2C6B70;
+  /* The accent is a pop, not a colour scheme: the site stays black and white,
+     and lime shows up only in tiny bright spots. On the light day ground a lime
+     line or lime text would vanish, so day draws lines in ink and puts lime
+     behind dark text (a highlighter) or inside an ink outline. */
+  --signal:      #E4FF3C;   /* lime pop, same in both editions (was teal #2C6B70) */
+  --signal-ink:  #16171A;   /* text that sits on lime */
+  --signal-line: #16171A;   /* lines and borders that mean "accent" */
   --curve:      #16171A;
   --plate-glow: rgba(22, 23, 26, 0.06);   /* pool of ground behind device plates; set to transparent to switch off */
   /* Live 3D devices (assets/js/devices-3d.js): the square plate they float
@@ -74,7 +80,8 @@
     --ink-faint:  #65635F;
     --rule:       rgba(237, 236, 232, 0.16);
     --rule-soft:  rgba(237, 236, 232, 0.07);
-    --signal:     #79A9AC;
+    --signal:      #E4FF3C;
+    --signal-line: #E4FF3C;
     --curve:      #D8D6D0;
     --plate-glow: rgba(237, 236, 232, 0.055);
     --device-plate:    #2D2E30;   /* one night plate for every case page (AAH #2f3132 and ProLift #2a2a2d, merged) */
@@ -98,7 +105,8 @@
     --ink-faint:  #65635F;
     --rule:       rgba(237, 236, 232, 0.16);
     --rule-soft:  rgba(237, 236, 232, 0.07);
-    --signal:     #79A9AC;
+    --signal:      #E4FF3C;
+    --signal-line: #E4FF3C;
     --curve:      #D8D6D0;
     --plate-glow: rgba(237, 236, 232, 0.055);
     --device-plate:    #2D2E30;   /* one night plate for every case page (AAH #2f3132 and ProLift #2a2a2d, merged) */
@@ -707,6 +715,7 @@ main { position: relative; overflow-x: clip; }
 .feed__kind::before {
   content: ""; width: 6px; height: 6px; flex: none;
   background: var(--signal);
+  box-shadow: 0 0 0 1px var(--signal-line);
 }
 .feed__kind[data-kind="note"]::before {
   background: none; border: 1px solid var(--ink-faint);
@@ -724,7 +733,7 @@ main { position: relative; overflow-x: clip; }
   transition: color var(--t-quick) var(--ease);
 }
 .feed a:hover .feed__title,
-.feed a:focus-visible .feed__title { color: var(--signal); }
+.feed a:focus-visible .feed__title { color: var(--signal-ink); background: var(--signal); }
 
 .feed__note {
   margin: 0.5rem 0 0;
@@ -800,7 +809,7 @@ main { position: relative; overflow-x: clip; }
 }
 .commits li:first-child { border-top: 0; }
 @media (max-width: 34rem) { .commits li { grid-template-columns: 1fr; gap: 0.2rem; } }
-.commits .sha { color: var(--signal); }
+.commits .sha { color: var(--signal-ink); background: var(--signal); padding: 0 0.3em; justify-self: start; }
 .commits .msg { color: var(--ink-soft); }
 .commits .when { color: var(--ink-faint); }
 .commits__status { grid-column: 1 / -1; color: var(--ink-faint); }
@@ -827,9 +836,10 @@ main { position: relative; overflow-x: clip; }
   transition: border-color var(--t-quick) var(--ease), background var(--t-quick) var(--ease);
 }
 .hive__node:hover,
-.hive__node:focus-visible { border-color: var(--signal); outline: none; }
+.hive__node:focus-visible { border-color: var(--signal-line); outline: none; }
 .hive__node[aria-pressed="true"] {
-  border-color: var(--signal);
+  border-color: var(--signal-line);
+  box-shadow: inset 3px 0 0 var(--signal);
   background: var(--paper-sunk);
 }
 .hive__name {
@@ -875,7 +885,7 @@ main { position: relative; overflow-x: clip; }
   gap: 0.75rem;
 }
 .traps__btn:hover .traps__title,
-.traps__btn:focus-visible .traps__title { color: var(--signal); outline: none; }
+.traps__btn:focus-visible .traps__title { color: var(--signal-ink); background: var(--signal); outline: none; }
 .traps__n {
   font-family: var(--mono);
   font-size: var(--step--1);
@@ -906,7 +916,7 @@ main { position: relative; overflow-x: clip; }
   min-height: 8rem;
 }
 .wall__panel[data-state="bad"] { border-color: #c44; }
-.wall__panel[data-state="good"] { border-color: var(--signal); }
+.wall__panel[data-state="good"] { border-color: var(--signal-line); box-shadow: inset 0 3px 0 var(--signal); }
 .wall__channels { list-style: none; margin: 0.75rem 0 0; padding: 0; font-family: var(--mono); font-size: var(--step--1); }
 .wall__channels li {
   display: flex; justify-content: space-between; gap: 1rem;
@@ -1279,7 +1289,7 @@ html:not(.no-js) .lab-switch {
   transition: opacity var(--t-base) var(--ease), border-color var(--t-quick) var(--ease);
 }
 .lab-switch__b[aria-pressed="true"]::after { opacity: 1; }
-.lab-switch__b:focus-visible { outline: 1px solid var(--signal); outline-offset: 0.4em; }
+.lab-switch__b:focus-visible { outline: 1px solid var(--signal-line); outline-offset: 0.4em; }
 
 .lab-pane { margin: 0; transition: opacity 300ms var(--ease); }
 .lab-pane.is-out { opacity: 0; }
