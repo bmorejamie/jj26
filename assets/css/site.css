@@ -1329,7 +1329,7 @@ html:not(.no-js) .lab-switch {
 .lab-window {
   --lab-lime: #E4FF3C;
   position: fixed;
-  z-index: 40;
+  z-index: 41;
   right: var(--gutter);
   bottom: 1.25rem;
   width: min(20rem, calc(100vw - 2 * var(--gutter)));
