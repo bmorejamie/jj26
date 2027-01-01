@@ -275,3 +275,191 @@
     run();
   };
 })();
+
+/* Site guide. Set this switch to false to restore the original pointer field. */
+(function () {
+  "use strict";
+  const enableOrb = true;
+  if (!enableOrb) return;
+
+  const hints = {
+    work: "Browse websites, mobile apps and motion work.",
+    lab: "Read Jamie’s experiments with agents and interfaces.",
+    about: "Find out how Jamie connects design and code.",
+    contact: "Find Jamie’s contact links here.",
+    "ux-before-taste": "What makes a plan easy to read across a room?",
+    "the-lab-as-a-lab": "Explore the same entries as a floating graph.",
+    "building-forge": "Meet Forge and see how an agent keeps memories.",
+    "slack-for-agents": "How do agents talk without a human relay?",
+    "building-this-site-with-agents": "See a page read its own publishing history.",
+    "npf-annual-report": "Explore an annual report designed for the web.",
+    "boulder-crest": "Open the website case study.",
+    "action-against-hunger": "See the design of a nonprofit website.",
+    "alpa-mobile-app": "Take a look inside a mobile app for pilots.",
+    "ala-moments-match": "Watch a short motion spot.",
+    "so-ctv": "Explore a campaign about monthly giving.",
+    "prolift-toyota": "Explore the website design.",
+    "manufacturers-alliance": "See the website case study."
+  };
+  document.querySelectorAll(".nav a, .piece__title, .feed__title").forEach(node => {
+    const link = node.closest("a");
+    if (!link || link.hasAttribute("data-guide")) return;
+    const key = link.hash.slice(1) || link.pathname.split("/").pop().replace(/\.html$/, "");
+    if (hints[key]) link.dataset.guide = hints[key];
+  });
+
+  function askGuide(question, context) {
+    const q = question.toLowerCase();
+    if (context && /\b(this|here|that)\b/.test(q)) return context;
+    const answers = [
+      [/\b(forge|memory)\b/, hints["building-forge"] + " Look for Building Forge in the Lab."],
+      [/\b(graph|floating)\b/, "Open the Lab and try its graph view to explore connected entries."],
+      [/\b(taste|thanksgiving)\b/, "UX before taste is about a plan that worked well enough to leave alone."],
+      [/\b(slack|relay)\b/, "Slack for agents explores how agents can talk directly to each other."],
+      [/\b(built|build|stack|cms|html)\b/, "The site uses plain web files with no build step. Read Building this site with agents in the Lab."],
+      [/\b(lab|agents?|posts?|experiments?)\b/, hints.lab + " Try Building Forge."],
+      [/\b(contact|email|reach)\b/, "Use Contact in the navigation to find Jamie’s links."],
+      [/\b(work|projects?|apps?|websites?|portfolio)\b/, hints.work + " Select Work in the navigation."],
+      [/\b(jamie|about|info|design)\b/, "Jamie designs websites, apps and interactive experiences. Info explains why he likes to code, too."],
+      [/\b(hello|hi|help)\b/, "Ask me about Jamie, the work, or an experiment in the Lab."]
+    ];
+    const match = answers.find(([pattern]) => pattern.test(q));
+    return match ? match[1] : "I don’t know that one yet.";
+  }
+
+  const root = document.createElement("div");
+  root.className = "site-guide";
+  root.innerHTML = `
+    <button type="button" class="orb" aria-label="Site guide" aria-keyshortcuts="?"
+      aria-controls="guide-panel" aria-expanded="false" title="Site guide (?)"><i></i></button>
+    <div class="guide-note" role="status"></div>
+    <section id="guide-panel" aria-label="Site guide" hidden>
+      <div class="guide-bar"><span>Site guide</span>
+        <button type="button" aria-pressed="false">Sound off</button>
+        <button type="button" aria-label="Close guide">×</button></div>
+      <p>Hi, I’m the guide to Jamie’s site.</p>
+      <p role="status" aria-live="polite" aria-atomic="true"></p>
+      <form><input aria-label="Ask the guide" maxlength="240" autocomplete="off"
+        placeholder="Ask about the Lab…" required><button>Ask</button></form>
+    </section>`;
+  const [orb, sound, close] = root.querySelectorAll("button");
+  const panel = root.querySelector("section");
+  const input = root.querySelector("input");
+  const note = root.querySelector(".guide-note");
+  const reply = panel.querySelector("[role=status]");
+  document.body.append(root);
+  document.documentElement.setAttribute("data-orb", "");
+
+  const follow = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+  let frame, x, y, tx, ty, timer, context = "";
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+  }
+  function park() {
+    stop();
+    orb.style.transform = "";
+    x = undefined;
+  }
+  function move() {
+    x += (tx - x) * .18;
+    y += (ty - y) * .18;
+    orb.style.transform = `translate3d(${x}px,${y}px,0)`;
+    frame = Math.hypot(tx-x,ty-y) > .4 ? requestAnimationFrame(move) : 0;
+  }
+  document.addEventListener("pointermove", e => {
+    if (!follow.matches || !panel.hidden || e.pointerType !== "mouse" || document.hidden) return;
+    if (orb.contains(e.target)) return stop();
+    const bounds = orb.getBoundingClientRect();
+    // Freeze within reach so the visitor can catch the moving button.
+    if (Math.hypot(e.clientX-bounds.left-22, e.clientY-bounds.top-22) < 38) return stop();
+    if (x === undefined) { x = 0; y = 0; }
+    const offset = (v, limit) => v + (v > limit - 68 ? -40 : 40);
+    tx = offset(e.clientX,innerWidth) - (bounds.left - x + bounds.width/2);
+    ty = offset(e.clientY,innerHeight) - (bounds.top - y + bounds.height/2);
+    if (!frame) frame = requestAnimationFrame(move);
+  }, {passive:true});
+  orb.addEventListener("pointerenter", stop);
+  orb.addEventListener("focus", stop);
+  follow.addEventListener("change", park);
+  window.addEventListener("resize", park);
+  document.documentElement.addEventListener("pointerleave", park);
+
+  function offer(event) {
+    if (event.type === "pointerover" && event.pointerType !== "mouse") return;
+    const target = event.target.closest("[data-guide]");
+    if (!target || target.contains(event.relatedTarget)) return;
+    context = target.dataset.guide;
+    clearTimeout(timer);
+    note.textContent = panel.hidden ? context : "";
+    if (!panel.hidden) reply.textContent = context;
+    timer = setTimeout(() => { note.textContent = ""; }, 3600);
+  }
+  ["pointerover", "focusin", "click"].forEach(type => document.addEventListener(type, offer));
+
+  const synth = window.speechSynthesis;
+  let voice, speaking, enabled = false, previous;
+  function quiet() {
+    if (speaking) synth.cancel();
+    speaking = null;
+    orb.classList.remove("talking");
+  }
+  function voices() {
+    voice = synth && synth.getVoices().find(v => v.localService && /^en\b/i.test(v.lang));
+    sound.disabled = !voice;
+    if (!voice) { enabled = false; quiet(); }
+    sound.textContent = !voice ? "No local voice" : enabled ? "Sound on" : "Sound off";
+    sound.setAttribute("aria-pressed", String(enabled));
+  }
+  voices();
+  if (synth) synth.addEventListener("voiceschanged", voices);
+  sound.onclick = () => {
+    enabled = !enabled;
+    if (!enabled) quiet();
+    voices();
+  };
+  function toggle(open) {
+    if (open) previous = document.activeElement;
+    quiet();
+    park();
+    note.textContent = "";
+    panel.hidden = !open;
+    orb.setAttribute("aria-expanded", String(open));
+    if (open) {
+      reply.textContent = context;
+      input.focus();
+    } else (previous && previous !== document.body ? previous : orb).focus();
+  }
+  orb.onclick = () => toggle(panel.hidden);
+  close.onclick = () => toggle(false);
+  document.addEventListener("keydown", e => {
+    if (e.defaultPrevented || e.repeat || e.isComposing) return;
+    if (e.key === "Escape" && !panel.hidden) toggle(false);
+    if (e.key !== "?" || e.metaKey || e.ctrlKey || e.altKey ||
+        e.target.isContentEditable || e.target.closest("input,textarea,select")) return;
+    e.preventDefault();
+    toggle(panel.hidden);
+  });
+  root.querySelector("form").onsubmit = e => {
+    e.preventDefault();
+    if (!input.value.trim()) return;
+    quiet();
+    reply.textContent = askGuide(input.value, context);
+    input.value = "";
+    input.focus();
+    if (!enabled || !voice) return;
+    const utterance = speaking = new SpeechSynthesisUtterance(reply.textContent);
+    utterance.voice = voice;
+    utterance.onstart = () => {
+      if (speaking === utterance) orb.classList.add("talking");
+    };
+    utterance.onend = utterance.onerror = () => {
+      if (speaking === utterance) { speaking = null; orb.classList.remove("talking"); }
+    };
+    synth.speak(utterance);
+  };
+  document.addEventListener("visibilitychange", () => {
+    root.hidden = document.hidden;
+    if (document.hidden) { park(); quiet(); }
+  });
+})();
