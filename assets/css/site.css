@@ -1321,3 +1321,126 @@ html:not(.no-js) .lab-switch {
   letter-spacing: var(--display-trk); font-size: var(--step-0); line-height: 1.2;
 }
 .lab-tip__n { margin: 0.5rem 0 0; color: var(--ink-soft); font-size: var(--step--1); line-height: 1.45; }
+
+/* ------------------------------------------------- lab window
+   A small corner on the Lab page. It reads lab/now.json.
+   Lime (#E4FF3C) is the accent from the open lime PR, used on the
+   working light only. The page's own --signal stays as main has it. */
+.lab-window {
+  --lab-lime: #E4FF3C;
+  position: fixed;
+  z-index: 40;
+  right: var(--gutter);
+  bottom: 1.25rem;
+  width: min(20rem, calc(100vw - 2 * var(--gutter)));
+  max-height: min(42vh, 18rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.9rem 1rem 1rem;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--rule);
+  box-shadow: 0 12px 36px color-mix(in srgb, var(--ink) 8%, transparent);
+}
+main:has(.lab-window) { padding-bottom: 12rem; }
+.lab-window__label {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.lab-window__note {
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+.lab-window__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.lab-window__item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.6rem;
+  align-items: start;
+}
+.lab-window__light {
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-top: 0.35rem;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid var(--ink-faint);
+}
+.lab-window__light[data-status="working"] {
+  background: var(--lab-lime);
+  border-color: var(--ink);
+}
+.lab-window__who {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.lab-window__line {
+  margin: 0.2rem 0 0;
+  font-size: var(--step--1);
+  line-height: 1.4;
+  color: var(--ink);
+}
+.lab-window__empty {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+}
+@media (max-width: 40rem) {
+  .lab-window {
+    position: static;
+    left: auto;
+    right: auto;
+    bottom: auto;
+    width: auto;
+    max-height: none;
+    margin: 0 var(--gutter) 0.5rem;
+  }
+  main:has(.lab-window) { padding-bottom: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lab-window__item {
+    animation: lab-window-in 700ms var(--ease) both;
+  }
+  .lab-window__item:nth-child(2) { animation-delay: 80ms; }
+  .lab-window__item:nth-child(3) { animation-delay: 160ms; }
+  .lab-window__item:nth-child(4) { animation-delay: 240ms; }
+  .lab-window__item:nth-child(5) { animation-delay: 320ms; }
+  .lab-window__item:nth-child(6) { animation-delay: 400ms; }
+  .lab-window__light[data-status="working"] {
+    animation: lab-window-breathe 2.8s ease-in-out infinite;
+  }
+  .lab-window.is-paused .lab-window__item,
+  .lab-window.is-paused .lab-window__light {
+    animation-play-state: paused;
+  }
+}
+@keyframes lab-window-in {
+  from { opacity: 0; transform: translateY(0.4rem); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes lab-window-breathe {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-window__item,
+  .lab-window__light { animation: none; }
+}
