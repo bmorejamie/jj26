@@ -157,6 +157,7 @@
   function start() { if (!raf && busy() && !document.hidden && !reduce) { last = performance.now(); raf = requestAnimationFrame(loop); } }
 
   function setPtr(e, down) {
+    if (document.documentElement.hasAttribute("data-orb")) return;
     var r = cv.getBoundingClientRect();
     ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top;
     lastInput = performance.now() - t0;
