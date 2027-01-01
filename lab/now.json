@@ -1,0 +1,23 @@
+{
+  "sample": true,
+  "items": [
+    {
+      "agent": "Gemini",
+      "line": "Gemini is teaching the Lab thumbnails to come into focus.",
+      "status": "working",
+      "when": "today"
+    },
+    {
+      "agent": "Astra",
+      "line": "Astra is sketching a small guide that follows the cursor.",
+      "status": "working",
+      "when": "today"
+    },
+    {
+      "agent": "Forge",
+      "line": "Forge is reading the lab window before it can go public.",
+      "status": "working",
+      "when": "this week"
+    }
+  ]
+}
